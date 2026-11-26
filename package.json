@@ -10,6 +10,7 @@
     "node": ">=20"
   },
   "dependencies": {
-    "nodemailer": "^6.9.16"
+    "nodemailer": "^6.9.16",
+    "page-mascot": "^0.1.0"
   }
 }

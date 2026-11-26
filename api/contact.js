@@ -42,7 +42,10 @@ module.exports = async function handler(req, res) {
   const name = clean(body.name, 100);
   const email = clean(body.email, 150);
   const phone = clean(body.phone, 30);
-  const subject = clean(body.subject, 150);
+  const organisation = clean(body.organisation, 150);
+  const enquiryType = clean(body.enquiryType, 100);
+  const preferredDate = clean(body.preferredDate, 20);
+  const subject = enquiryType || clean(body.subject, 150);
   const message = String(body.message || '').trim().slice(0, 3000);
 
   if (!name || !message || !/^\S+@\S+\.\S+$/.test(email)) {
@@ -72,11 +75,12 @@ module.exports = async function handler(req, res) {
       to: process.env.CONTACT_TO || 'jishiya@gmail.com',
       replyTo: `"${name.replace(/"/g, '')}" <${email}>`,
       subject: `[Website] ${subject || 'New enquiry'} — ${name}`,
-      text: `Name: ${name}\nEmail: ${email}\nPhone: ${phone || '-'}\nSubject: ${subject || '-'}\n\n${message}`,
+      text: `Name: ${name}\nEmail: ${email}\nPhone/WhatsApp: ${phone || '-'}\nOrganisation: ${organisation || '-'}\nEnquiry type: ${subject || '-'}\nPreferred date: ${preferredDate || '-'}\n\n${message}`,
       html:
-        `<h2>New message from jishya.com</h2>` +
-        `<p><b>Name:</b> ${esc(name)}<br><b>Email:</b> ${esc(email)}<br><b>Phone:</b> ${esc(phone || '-')}<br>` +
-        `<b>Subject:</b> ${esc(subject || '-')}</p><p>${esc(message).replace(/\n/g, '<br>')}</p>`,
+        `<h2>New enquiry from jishya.com</h2>` +
+        `<p><b>Name:</b> ${esc(name)}<br><b>Email:</b> ${esc(email)}<br><b>Phone/WhatsApp:</b> ${esc(phone || '-')}<br>` +
+        `<b>Organisation:</b> ${esc(organisation || '-')}<br><b>Enquiry type:</b> ${esc(subject || '-')}<br>` +
+        `<b>Preferred date:</b> ${esc(preferredDate || '-')}</p><p>${esc(message).replace(/\n/g, '<br>')}</p>`,
     });
     return res.end(JSON.stringify({ ok: true }));
   } catch (err) {
