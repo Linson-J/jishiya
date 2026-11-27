@@ -61,8 +61,8 @@ p+p{margin-top:1.1rem}
 /* NAV */
 .nav{position:sticky;top:0;z-index:100;padding:24px clamp(14px,3.3vw,48px) 0;background:linear-gradient(var(--bg) 60%,transparent)}
 .nav .in{max-width:1344px;margin:0 auto;padding:.7rem 1.4rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;background:rgba(22,18,44,.82);border:1px solid var(--line);border-radius:18px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
-.nav .logo{background:#fff;border-radius:10px;padding:3px 6px;display:block;line-height:0}
-.nav img{height:38px;width:auto}
+.nav .logo{display:block;line-height:0;filter:drop-shadow(0 2px 12px rgba(255,225,77,.35))}
+.nav img{height:52px;width:auto}
 .nav ul{display:flex;gap:.1rem;align-items:center}
 .nav ul a{font-weight:500;font-size:.72rem;text-transform:uppercase;letter-spacing:.13em;padding:.5rem .8rem;color:rgba(255,255,255,.82);transition:.15s}
 .nav ul a:hover{color:var(--yellow)}
@@ -93,19 +93,21 @@ p+p{margin-top:1.1rem}
 .b70{right:-36px;top:40px;padding:.9rem 1.4rem}
 .b70 b{display:block;font-family:var(--disp);font-weight:400;font-size:2.1rem;line-height:1.1}
 .b70 small,.bname small{display:block;font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;font-weight:700;color:rgba(255,255,255,.75)}
-.bname{left:-62px;bottom:20px;padding:.9rem 1.4rem}
-.bname b{display:block;font-family:var(--serif);font-style:italic;font-weight:500;font-size:1.35rem;line-height:1.3}
-.bname small{color:var(--yellow);margin-top:.25rem}
+.bname{left:-62px;bottom:20px;padding:1.05rem 1.7rem;background:linear-gradient(135deg,rgba(255,225,77,.42),rgba(255,255,255,.14));border:1.5px solid rgba(255,225,77,.75);box-shadow:0 12px 40px rgba(0,0,0,.35),0 0 32px rgba(255,225,77,.35)}
+.bname b{display:block;font-family:var(--serif);font-style:italic;font-weight:600;font-size:1.75rem;line-height:1.25;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.45)}
+.bname small{color:#fff;margin-top:.4rem;font-size:.78rem;letter-spacing:.22em}
+.bname small::before{content:"PhD";display:inline-block;background:var(--yellow);color:#111;padding:.15rem .5rem;border-radius:6px;margin-right:.55rem;font-weight:800;letter-spacing:.1em}
 
 /* STATS */
 .stats-sec{padding:0 0 5.5rem;background:
   radial-gradient(600px 460px at 88% 22%,rgba(31,110,100,.8),transparent 70%),
   radial-gradient(500px 500px at 0% 100%,rgba(120,25,85,.55),transparent 70%)}
 .stats-sec .sec-top{padding-top:5.5rem}
-.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:1.2rem;margin-top:.5rem}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-top:.5rem}
+.stat p{margin:.55rem 0 0;font-size:.92rem;line-height:1.55;color:var(--mut)}
 .stat{border:1px solid var(--line);border-radius:22px;padding:1.6rem 1.4rem;background:linear-gradient(160deg,rgba(255,255,255,.08),rgba(255,255,255,.03));backdrop-filter:blur(10px)}
 .stat::before{content:'';display:block;width:34px;height:4px;border-radius:2px;background:var(--c);margin-bottom:.9rem}
-.stat:nth-child(1){--c:var(--yellow)}.stat:nth-child(2){--c:var(--mint)}.stat:nth-child(3){--c:var(--pink)}.stat:nth-child(4){--c:var(--orange)}.stat:nth-child(5){--c:var(--violet)}
+.stat:nth-child(1){--c:var(--yellow)}.stat:nth-child(2){--c:var(--mint)}.stat:nth-child(3){--c:var(--pink)}.stat:nth-child(4){--c:var(--orange)}.stat:nth-child(5){--c:var(--violet)}.stat:nth-child(6){--c:var(--yellow)}
 .stat b{display:block;font-family:var(--disp);font-weight:400;font-size:clamp(1.8rem,3vw,2.8rem);line-height:1.1}
 .stat small{font-weight:700;font-size:.64rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);display:block;margin-top:.6rem;line-height:1.5}
 
@@ -229,6 +231,7 @@ p+p{margin-top:1.1rem}
 .pgal figure:hover{border-color:var(--yellow)}
 .pgal img{width:100%;height:auto;display:block}
 .pgal figure[hidden]{display:none}
+.pgal figcaption{position:absolute;left:10px;right:10px;bottom:10px;padding:.55rem .8rem;font-size:.78rem;font-weight:600;line-height:1.3;border-radius:12px;color:#fff;background:linear-gradient(90deg,rgba(40,15,60,.62),rgba(60,30,40,.5));border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);pointer-events:none}
 .pgal figure::after{content:'⤢';position:absolute;top:10px;right:10px;width:34px;height:34px;display:grid;place-items:center;border-radius:10px;font-size:1rem;background:rgba(13,9,34,.7);border:1px solid rgba(255,255,255,.3);opacity:0;transition:opacity .2s}
 .pgal figure:hover::after{opacity:1}
 @media(hover:none){.pgal figure::after{opacity:1}}
@@ -239,6 +242,37 @@ p+p{margin-top:1.1rem}
   radial-gradient(520px 480px at 100% 10%,rgba(100,45,170,.85),transparent 70%),
   radial-gradient(520px 520px at 0% 90%,rgba(25,110,100,.55),transparent 70%)}
 #feedback .sh em{color:var(--yellow)}
+.say{margin:2rem 0 3rem}
+.say-h{font-family:var(--sans);font-weight:500;font-size:1.3rem;letter-spacing:.14em;text-transform:uppercase;color:var(--yellow);margin-bottom:1.3rem}
+.say-view{overflow:hidden;padding:.5rem 0 1rem;-webkit-mask:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);mask:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
+.say-track{display:flex;width:max-content;animation:sayscroll var(--sd,40s) linear infinite}
+.say-view:hover .say-track,.say-view:focus-within .say-track{animation-play-state:paused}
+@keyframes sayscroll{to{transform:translateX(-50%)}}
+.say-card{width:340px;flex:none;margin:0 1.3rem 0 0;padding:1.5rem;border-radius:22px;display:flex;flex-direction:column;gap:.9rem;background:linear-gradient(145deg,rgba(255,255,255,.14),rgba(255,255,255,.05));border:1px solid rgba(255,255,255,.22);box-shadow:0 8px 32px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.3);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.say-card figcaption{font-weight:700;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--yellow)}
+.say-card blockquote{font-size:.95rem;line-height:1.6;flex:1;display:-webkit-box;-webkit-line-clamp:4;line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.say-card blockquote br{display:none}
+.say-more{align-self:flex-start;background:none;border:0;border-bottom:1px solid var(--yellow);color:var(--yellow);font:600 .82rem var(--sans);letter-spacing:.06em;padding:0 0 2px;cursor:pointer}
+.say-more[hidden]{display:none}
+.say-more:hover{color:#fff;border-color:#fff}
+.say-modal{position:fixed;inset:0;z-index:600;display:none;align-items:center;justify-content:center;padding:1.2rem;background:rgba(8,5,22,.75);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.say-modal.open{display:flex}
+body.say-open{overflow:hidden}
+.say-dialog{position:relative;width:min(620px,100%);max-height:86vh;overflow:auto;padding:2rem 2rem 1.6rem;border-radius:24px;background:linear-gradient(145deg,rgba(255,255,255,.2),rgba(255,255,255,.07)),#1a1236;border:1px solid rgba(255,255,255,.25);box-shadow:0 24px 80px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.35)}
+.say-dialog h4{font-weight:700;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--yellow);padding-right:2.5rem}
+.say-dialog .say-sub{margin:.4rem 0 0}
+.say-dialog blockquote{margin:1.1rem 0 1.3rem;font-size:1.02rem;line-height:1.7}
+.say-dialog cite{display:flex;align-items:center;gap:.6rem;font-style:normal;font-weight:600;color:var(--mut)}
+.say-dialog cite img{border-radius:4px;flex:none}
+.say-dialog cite small{display:block;font-weight:500;font-size:.8rem;opacity:.8}
+.say-x{position:absolute;top:.9rem;right:.9rem;width:36px;height:36px;border-radius:10px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.1);color:#fff;font-size:1.2rem;cursor:pointer}
+.say-x:hover{background:rgba(255,255,255,.2)}
+.say-card cite{display:flex;align-items:center;gap:.6rem;font-style:normal;font-weight:600;font-size:.9rem;color:var(--mut)}
+.say-card cite small{display:block;font-weight:500;font-size:.78rem;opacity:.8}
+.say-sub{font-size:.9rem;font-weight:600;margin-top:-.4rem;color:#fff}
+.say-card cite img{border-radius:4px;box-shadow:0 0 0 1px rgba(255,255,255,.3);flex:none}
+@media(max-width:600px){.say-card{width:280px}}
+@media(prefers-reduced-motion:reduce){.say-view{overflow-x:auto;-webkit-mask:none;mask:none}.say-track{animation:none}}
 .fb{column-count:4;column-gap:1.3rem;margin-top:.5rem}
 .fb-item{break-inside:avoid;margin:0 0 1.3rem;border-radius:22px;overflow:hidden;border:1px solid var(--line);background:var(--glass);cursor:zoom-in;position:relative;transition:transform .25s,border-color .2s;display:block;width:100%;padding:0;text-align:left}
 .fb-item:hover{transform:translateY(-4px);border-color:var(--yellow)}
@@ -374,7 +408,7 @@ body.loading{overflow:hidden}
   .hero-grid>div:nth-child(2){order:-1}
   .portrait-wrap{max-width:340px;margin-bottom:1.2rem}
   .b70{right:-10px;top:16px;padding:.5rem .8rem}.b70 b{font-size:1.3rem}.b70 small{font-size:.5rem}
-  .bname{left:-10px;bottom:-14px;padding:.55rem .9rem}.bname b{font-size:1rem}.bname small{font-size:.5rem}
+  .bname{left:-10px;bottom:-14px;padding:.7rem 1rem}.bname b{font-size:1.2rem}.bname small{font-size:.55rem}
   .about-img{margin-bottom:1.2rem}
   .about-img .glassbadge{right:-10px;bottom:-14px;padding:.55rem .9rem;font-size:.85rem}
   .hero{padding-top:3rem}
@@ -389,7 +423,7 @@ body.loading{overflow:hidden}
   .lb-p,.lb-n{top:auto;bottom:.9rem;transform:none}
   .bento,.gal,.topics{grid-template-columns:1fr}
   .gal .gcol:nth-child(3){grid-column:auto;flex-direction:column}
-  .stats{grid-template-columns:1fr 1fr;gap:.8rem}.stat{padding:1.2rem}.stat:last-child{grid-column:1/-1}
+  .stats{grid-template-columns:1fr 1fr;gap:.8rem}.stat{padding:1.2rem}.stat:nth-child(n+5){grid-column:1/-1}
   .logos{gap:.8rem}
   .about-card,.beyond,.booking,.ws{padding:1.6rem 1.3rem}
   .invite{padding:2.6rem 1.2rem}
@@ -406,6 +440,23 @@ body.loading{overflow:hidden}
   .m-item,.rv *{transition:none}
   html{scroll-behavior:auto}
 }
+/* ===== GLASSMORPHISM ===== */
+body{background:
+  radial-gradient(600px 500px at 8% 12%,rgba(138,63,252,.38),transparent 70%),
+  radial-gradient(560px 480px at 92% 30%,rgba(255,46,136,.26),transparent 70%),
+  radial-gradient(640px 520px at 20% 75%,rgba(62,240,192,.18),transparent 70%),
+  radial-gradient(520px 460px at 85% 92%,rgba(43,60,255,.32),transparent 70%),
+  var(--bg);background-attachment:fixed}
+.card,.stat,.nav .in{
+  background:linear-gradient(145deg,rgba(255,255,255,.16),rgba(255,255,255,.05));
+  border:1px solid rgba(255,255,255,.22);
+  box-shadow:0 8px 32px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.35);
+  backdrop-filter:blur(20px) saturate(160%);-webkit-backdrop-filter:blur(20px) saturate(160%)}
+.nav .in{background:linear-gradient(145deg,rgba(255,255,255,.14),rgba(255,255,255,.06))}
+.btn-ghost{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.28);box-shadow:inset 0 1px 0 rgba(255,255,255,.3);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.glassbadge{box-shadow:0 8px 32px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.4)}
+@supports not (backdrop-filter:blur(1px)){.card,.stat,.nav .in{background:rgba(34,26,70,.92)}}
+@media (max-width:700px){.card,.stat,.nav .in{backdrop-filter:blur(12px) saturate(140%);-webkit-backdrop-filter:blur(12px) saturate(140%)}}
 </style>
 </head>
 <body>
@@ -466,13 +517,13 @@ body.loading{overflow:hidden}
       <div class="cta-row">
         <a href="#workshops" class="btn">Explore Workshops</a>
         <a href="#contact" class="btn btn-blue" data-enquiry="Speaking Invitation">Invite Her to Speak</a>
-        <a href="#contact" class="btn btn-ghost" data-enquiry="Digital Marketing Consultation">Book a Consultation</a>
+        <a href="#contact" class="btn" data-enquiry="Digital Marketing Consultation">Book a Consultation</a>
       </div>
     </div>
     <div class="rv rv-zoom">
       <div class="portrait-wrap">
         <div class="portrait"><img src="assets/jishiya-profile.jpg" alt="Dr. G. B. Jishya" width="1254" height="1254"></div>
-        <div class="glassbadge bname"><b>Dr. G. B. Jishya</b><small>PhD — Digital Marketing</small></div>
+        <div class="glassbadge bname"><b>Dr. G. B. Jishya</b><small>Digital Marketing</small></div>
         <div class="glassbadge b70"><b>70,000+</b><small>Reached</small></div>
       </div>
     </div>
@@ -484,11 +535,12 @@ body.loading{overflow:hidden}
   <div class="wrap">
     <div class="sec-top rv"><span class="tag">Experience &amp; Impact</span></div>
     <div class="stats rv">
-      <div class="stat"><b>10+</b><small>Years – Professional Experience</small></div>
-      <div class="stat"><b>PhD</b><small>Digital Marketing, specialising in Consumer Psychology in Online Shopping</small></div>
-      <div class="stat"><b>21+</b><small>Nations – International Training Reach</small></div>
-      <div class="stat"><b>70,000+</b><small>Students and Professionals Reached</small></div>
-      <div class="stat"><b>200,000+</b><small>Digital Interactions Generated Through Social Media Work</small></div>
+      <div class="stat"><b>10+</b><small>Years of Experience</small><p>Digital marketing, media and brand strategy</p></div>
+      <div class="stat"><b>PhD</b><small>Digital Marketing</small><p>Research specialisation in Consumer Psychology in Online Shopping</p></div>
+      <div class="stat"><b>21+</b><small>Nations</small><p>International training participants</p></div>
+      <div class="stat"><b>70,000+</b><small>People Reached</small><p>Students and professionals</p></div>
+      <div class="stat"><b>200,000+</b><small>Digital Interactions</small><p>Generated through social media campaigns and digital media work</p></div>
+      <div class="stat"><b>60%</b><small>Career Outcomes</small><p>Of surveyed workshop participants reported securing jobs in digital marketing after completing our training programmes</p></div>
     </div>
   </div>
 </section>
@@ -630,40 +682,22 @@ body.loading{overflow:hidden}
     <div class="marquee rv" aria-label="Selected institutions"><div class="marquee-track" id="instMarquee"></div></div>
 
     <div class="pgal" id="pgal" data-lb aria-label="Workshops and speaking sessions">
-      <figure class="rv"><img src="assets/workshop-and-speaking-session/workshop.webp" alt="Digital marketing workshop" width="800" height="533" loading="lazy"></figure>
-      <figure class="rv"><img src="assets/workshop-and-speaking-session/conclave.webp" alt="Industry Academia Conclave" width="800" height="850" loading="lazy"></figure>
-      <figure class="rv"><img src="assets/workshop-and-speaking-session/stage-talk.webp" alt="Stage talk" width="800" height="600" loading="lazy"></figure>
-      <figure class="rv"><img src="assets/workshop-and-speaking-session/soka-ikeda.webp" alt="Soka Ikeda College session" width="800" height="600" loading="lazy"></figure>
-      <figure class="rv"><img src="assets/workshop-and-speaking-session/muthayammal-panel.webp" alt="Muthayammal Polytechnic — panel" width="800" height="600" loading="lazy"></figure>
-      <figure class="rv"><img src="assets/workshop-and-speaking-session/muthayammal-session.webp" alt="Muthayammal Polytechnic — session" width="800" height="600" loading="lazy"></figure>
-      <figure class="rv"><img src="assets/workshop-and-speaking-session/gnyanadaani.webp" alt="Gnyanadaani Educational Institution session" width="800" height="450" loading="lazy"></figure>
-      <figure class="rv"><img src="assets/workshop-and-speaking-session/1.webp" alt="Workshop and speaking session photo" width="1282" height="1600" loading="lazy"></figure>
-      <figure class="rv"><img src="assets/workshop-and-speaking-session/10.webp" alt="Workshop and speaking session photo" width="1600" height="1200" loading="lazy"></figure>
-      <figure class="rv"><img src="assets/workshop-and-speaking-session/10-2.webp" alt="Workshop and speaking session photo" width="900" height="1600" loading="lazy"></figure>
-      <figure class="rv"><img src="assets/workshop-and-speaking-session/1f818808-7119-4455-b6ce-1994d7f3a551.webp" alt="Workshop and speaking session photo" width="1280" height="570" loading="lazy"></figure>
-      <figure class="rv"><img src="assets/workshop-and-speaking-session/2.webp" alt="Workshop and speaking session photo" width="1280" height="1600" loading="lazy"></figure>
-      <figure class="rv"><img src="assets/workshop-and-speaking-session/3.webp" alt="Workshop and speaking session photo" width="1600" height="1200" loading="lazy"></figure>
-      <figure class="rv"><img src="assets/workshop-and-speaking-session/4.webp" alt="Workshop and speaking session photo" width="1600" height="900" loading="lazy"></figure>
-      <figure class="rv"><img src="assets/workshop-and-speaking-session/6.webp" alt="Workshop and speaking session photo" width="1600" height="713" loading="lazy"></figure>
-      <figure class="rv"><img src="assets/workshop-and-speaking-session/712e8281-47e3-4afc-954c-18d4ebf22b82.webp" alt="Workshop and speaking session photo" width="1281" height="1600" loading="lazy"></figure>
-      <figure class="rv"><img src="assets/workshop-and-speaking-session/img_0529.webp" alt="Workshop and speaking session photo" width="1280" height="1600" loading="lazy"></figure>
-      <figure class="rv"><img src="assets/workshop-and-speaking-session/img_1059.webp" alt="Workshop and speaking session photo" width="1600" height="1067" loading="lazy"></figure>
-      <figure class="rv"><img src="assets/workshop-and-speaking-session/img_1677.webp" alt="Workshop and speaking session photo" width="1600" height="1200" loading="lazy"></figure>
-      <figure class="rv"><img src="assets/workshop-and-speaking-session/img_2427.webp" alt="Workshop and speaking session photo" width="1600" height="900" loading="lazy"></figure>
-      <figure class="rv"><img src="assets/workshop-and-speaking-session/img_2429.webp" alt="Workshop and speaking session photo" width="1600" height="900" loading="lazy"></figure>
-      <figure class="rv"><img src="assets/workshop-and-speaking-session/img_4303.webp" alt="Workshop and speaking session photo" width="1600" height="1200" loading="lazy"></figure>
-      <figure class="rv"><img src="assets/workshop-and-speaking-session/img_4330.webp" alt="Workshop and speaking session photo" width="1200" height="1600" loading="lazy"></figure>
-      <figure class="rv"><img src="assets/workshop-and-speaking-session/img_6551.webp" alt="Workshop and speaking session photo" width="1600" height="1200" loading="lazy"></figure>
-      <figure class="rv"><img src="assets/workshop-and-speaking-session/img_7199.webp" alt="Workshop and speaking session photo" width="1600" height="1067" loading="lazy"></figure>
-      <figure class="rv"><img src="assets/workshop-and-speaking-session/img_7201.webp" alt="Workshop and speaking session photo" width="1600" height="900" loading="lazy"></figure>
-      <figure class="rv"><img src="assets/workshop-and-speaking-session/img_7573.webp" alt="Workshop and speaking session photo" width="1200" height="1600" loading="lazy"></figure>
-      <figure class="rv"><img src="assets/workshop-and-speaking-session/img_7607.webp" alt="Workshop and speaking session photo" width="900" height="1600" loading="lazy"></figure>
-      <figure class="rv"><img src="assets/workshop-and-speaking-session/img_7656.webp" alt="Workshop and speaking session photo" width="1600" height="900" loading="lazy"></figure>
-      <figure class="rv"><img src="assets/workshop-and-speaking-session/img_7716.webp" alt="Workshop and speaking session photo" width="1200" height="1600" loading="lazy"></figure>
-      <figure class="rv"><img src="assets/workshop-and-speaking-session/img_9176.webp" alt="Workshop and speaking session photo" width="1600" height="1200" loading="lazy"></figure>
-      <figure class="rv"><img src="assets/workshop-and-speaking-session/img_9469.webp" alt="Workshop and speaking session photo" width="1600" height="1200" loading="lazy"></figure>
-      <figure class="rv"><img src="assets/workshop-and-speaking-session/img_9851.webp" alt="Workshop and speaking session photo" width="1280" height="1600" loading="lazy"></figure>
-      <figure class="rv"><img src="assets/workshop-and-speaking-session/award-jeppiaar.webp" alt="Award ceremony" width="800" height="450" loading="lazy"></figure>
+      <figure class="rv"><img src="assets/workshop-and-speaking-session/anna-university-guest-lecturing.webp" alt="Anna University - Guest Lecturing" width="900" height="1600" loading="lazy"><figcaption>Anna University - Guest Lecturing</figcaption></figure>
+      <figure class="rv"><img src="assets/workshop-and-speaking-session/boot-camp.webp" alt="Boot Camp" width="1600" height="1200" loading="lazy"><figcaption>Boot Camp</figcaption></figure>
+      <figure class="rv"><img src="assets/workshop-and-speaking-session/cmc-vellore-staff-meeting.webp" alt="CMC, Vellore Staff Meeting" width="900" height="1600" loading="lazy"><figcaption>CMC, Vellore Staff Meeting</figcaption></figure>
+      <figure class="rv"><img src="assets/workshop-and-speaking-session/career-guidance-session.webp" alt="Career Guidance Session" width="900" height="1600" loading="lazy"><figcaption>Career Guidance Session</figcaption></figure>
+      <figure class="rv"><img src="assets/workshop-and-speaking-session/d-g-vaishnav-college.webp" alt="D.G. Vaishnav College" width="1206" height="1507" loading="lazy"><figcaption>D.G. Vaishnav College</figcaption></figure>
+      <figure class="rv"><img src="assets/workshop-and-speaking-session/digital-marketing-session.webp" alt="Digital Marketing Session" width="1600" height="900" loading="lazy"><figcaption>Digital Marketing Session</figcaption></figure>
+      <figure class="rv"><img src="assets/workshop-and-speaking-session/jeppiaar-college.webp" alt="Jeppiaar College" width="1600" height="900" loading="lazy"><figcaption>Jeppiaar College</figcaption></figure>
+      <figure class="rv"><img src="assets/workshop-and-speaking-session/jeppiaar-college-2.webp" alt="Jeppiaar College" width="1600" height="900" loading="lazy"><figcaption>Jeppiaar College</figcaption></figure>
+      <figure class="rv"><img src="assets/workshop-and-speaking-session/mcc-college.webp" alt="MCC College" width="1229" height="1306" loading="lazy"><figcaption>MCC College</figcaption></figure>
+      <figure class="rv"><img src="assets/workshop-and-speaking-session/motivational-talk.webp" alt="Motivational Talk" width="1280" height="1600" loading="lazy"><figcaption>Motivational Talk</figcaption></figure>
+      <figure class="rv"><img src="assets/workshop-and-speaking-session/panel-talks.webp" alt="Panel Talks" width="900" height="1600" loading="lazy"><figcaption>Panel Talks</figcaption></figure>
+      <figure class="rv"><img src="assets/workshop-and-speaking-session/ph-d-convocation.webp" alt="Ph.D Convocation" width="1600" height="1067" loading="lazy"><figcaption>Ph.D Convocation</figcaption></figure>
+      <figure class="rv"><img src="assets/workshop-and-speaking-session/public-exam-students-meet.webp" alt="Public exam Students meet" width="1200" height="1600" loading="lazy"><figcaption>Public exam Students meet</figcaption></figure>
+      <figure class="rv"><img src="assets/workshop-and-speaking-session/sarah-tucker-college-fresher-s-meet.webp" alt="Sarah Tucker College - Fresher&#x27;s Meet" width="1280" height="1600" loading="lazy"><figcaption>Sarah Tucker College - Fresher&#x27;s Meet</figcaption></figure>
+      <figure class="rv"><img src="assets/workshop-and-speaking-session/skill-development-program.webp" alt="Skill Development Program" width="1282" height="1600" loading="lazy"><figcaption>Skill Development Program</figcaption></figure>
+      <figure class="rv"><img src="assets/workshop-and-speaking-session/st-john-s-college.webp" alt="St. John&#x27;s College" width="1280" height="960" loading="lazy"><figcaption>St. John&#x27;s College</figcaption></figure>
     </div>
     <div class="cta-row" style="justify-content:center"><button type="button" class="btn btn-ghost" id="pgalMore" hidden></button></div>
 
@@ -722,7 +756,19 @@ body.loading{overflow:hidden}
     <div class="sec-head rv">
       <span class="tag">Feedback</span>
       <h2 class="sh">Feedback from <em>Participants &amp; Institutions</em></h2>
-      <p class="lead">Messages and emails received after workshops and college sessions. Tap any image to view it full size.</p>
+      <p class="lead">Messages and emails received after workshops and college sessions.</p>
+    </div>
+    <div class="say rv">
+      <h3 class="say-h">What Participants Have to Say</h3>
+      <div class="say-view"><div class="say-track" id="sayTrack">
+        <figure class="say-card"><figcaption>Practical Knowledge &amp; AI Integration</figcaption><blockquote>“Wonderful content! Picked up so many nuggets on AI and quick tips. It was an excellent learning experience.”</blockquote><cite><img src="https://flagcdn.com/w40/za.png" srcset="https://flagcdn.com/w80/za.png 2x" width="28" height="21" alt="South Africa flag"><span>Anthea, South Africa</span></cite></figure>
+        <figure class="say-card"><figcaption>A Valuable Learning Experience</figcaption><blockquote>“It was an excellent session. Thank you so much for the workshop. Learned so much new stuff. Instagram Automation was new learning and we will explore online businesses.”</blockquote><cite><img src="https://flagcdn.com/w40/gb.png" srcset="https://flagcdn.com/w80/gb.png 2x" width="28" height="21" alt="United Kingdom flag"><span>Nancy, UK</span></cite></figure>
+        <figure class="say-card"><figcaption>From Learning to Taking Action</figcaption><blockquote>“You encouraged me to make $1,000 by Christmas. And I’m in it with you! Thank you for the motivation and opportunity to learn.”</blockquote><cite><img src="https://flagcdn.com/w40/ng.png" srcset="https://flagcdn.com/w80/ng.png 2x" width="28" height="21" alt="Nigeria flag"><span>Angela, Nigeria</span></cite></figure>
+        <figure class="say-card"><figcaption>Advancing Marketing Skills</figcaption><blockquote>“Dr. Jishya, it was very helpful in stepping up myself to the next level of marketing and adapting to current market trends.”</blockquote><cite><img src="https://flagcdn.com/w40/in.png" srcset="https://flagcdn.com/w80/in.png 2x" width="28" height="21" alt="India flag"><span>George, Calcutta, India</span></cite></figure>
+        <figure class="say-card"><figcaption>Discovering the Possibilities of Digital Marketing</figcaption><blockquote>“It was a completely different field for me. Even though you started from the basics, everything was understandable. You explained things very nicely.<br><br>Some people take lessons, but we cannot reach them later with our doubts. But you would message me before class and were concerned about everyone.”</blockquote><cite><img src="https://flagcdn.com/w40/us.png" srcset="https://flagcdn.com/w80/us.png 2x" width="28" height="21" alt="United States flag"><span>A Participant, Texas, USA</span></cite></figure>
+        <figure class="say-card"><figcaption>Applying SEO Strategies with Results</figcaption><blockquote>“I attended the digital marketing workshop with modest expectations, thinking it would only cover the basics. But I was pleasantly surprised!<br><br>The instructors took us on a journey from the fundamentals to advanced levels, and I was particularly impressed with the in-depth coverage of SEO topics.<br><br>The workshop was highly practical, and I was able to apply the learnings to my own projects. I saw a significant increase in traffic to my page and channel, which was a testament to the effectiveness of the strategies taught.<br><br>The teaching methods were excellent, making complex concepts easy to understand.”</blockquote><cite><img src="https://flagcdn.com/w40/in.png" srcset="https://flagcdn.com/w80/in.png 2x" width="28" height="21" alt="India flag"><span>Paul, Tirupur, India<small>Digital Marketing Workshop – Batch 1</small></span></cite></figure>
+        <figure class="say-card"><figcaption>A New Career After 11 Years</figcaption><p class="say-sub">Career Break to Digital Marketing Employment</p><blockquote>“Hi Akka,<br><br>Thank you so much for your digital marketing workshop. I had not been working for a long 11-year gap due to personal reasons. I thought my career life was over, but your workshop gave me great hope.<br><br>I got a job based on digital marketing and am able to take up the job because your workshop taught me so much that was useful for this role.<br><br>God knows our future. He made me attend the workshop even before I knew I would get a job in the same field.<br><br>Thank you so much for your love and support. Please continue these workshops for women like me to have hope and a future.”</blockquote><cite><span>A Workshop Participant</span></cite></figure>
+      </div></div>
     </div>
     <div class="fb" data-lb>
       <button type="button" class="fb-item rv" aria-label="View feedback 1 full size"><img src="assets/Feedback-pictures/img_1033.webp" alt="Digital Marketing Workshop — participant feedback" loading="lazy"></button>
@@ -732,6 +778,8 @@ body.loading{overflow:hidden}
       <button type="button" class="fb-item rv" aria-label="View feedback 5 full size"><img src="assets/Feedback-pictures/img_1037.webp" alt="Participant feedback" loading="lazy"></button>
       <button type="button" class="fb-item rv" aria-label="View feedback 6 full size"><img src="assets/Feedback-pictures/img_1447.webp" alt="Participant feedback" loading="lazy"></button>
       <button type="button" class="fb-item rv" aria-label="View feedback 7 full size"><img src="assets/Feedback-pictures/img_9590.webp" alt="Appreciation email from a college" loading="lazy"></button>
+      <button type="button" class="fb-item rv" aria-label="View feedback 8 full size"><img src="assets/Feedback-pictures/feedback_8.webp" alt="Participant feedback" loading="lazy"></button>
+      <button type="button" class="fb-item rv" aria-label="View feedback 9 full size"><img src="assets/Feedback-pictures/feedback_9.webp" alt="Participant feedback" loading="lazy"></button>
     </div>
   </div>
 </section>
@@ -758,6 +806,7 @@ body.loading{overflow:hidden}
         <p>For workshop enquiries, college programmes, speaking invitations, digital marketing consultations or collaborations, please get in touch.</p>
         <a class="contact-line" href="mailto:info@jishya.com"><span class="ic">✉️</span><span><small>Email</small>info@jishya.com</span></a>
         <a class="contact-line" href="https://wa.me/916382957337" target="_blank" rel="noopener"><span class="ic">💬</span><span><small>WhatsApp</small>+91 6382-957337</span></a>
+        <a class="contact-line" href="https://whatsapp.com/channel/0029VbBf6w1DjiOYMfRQy00Q" target="_blank" rel="noopener"><span class="ic">💼</span><span><small>Job Opportunities</small>Join our WhatsApp Channel</span></a>
         <div class="contact-line"><span class="ic">📍</span><span><small>Based in</small>Chennai, India</span></div>
       </div>
       <form class="contact-form card rv" id="contactForm" novalidate>
@@ -812,10 +861,11 @@ body.loading{overflow:hidden}
         <ul>
           <li><a href="https://www.linkedin.com/in/dr-jishya-digital-marketing-doctorate-379650205/" target="_blank" rel="noopener">LinkedIn</a></li>
           <li><a href="https://www.instagram.com/soulspringdigital" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href="https://whatsapp.com/channel/0029VbBf6w1DjiOYMfRQy00Q" target="_blank" rel="noopener">Job Opportunities WhatsApp Channel</a></li>
         </ul>
       </div>
     </div>
-    <div class="foot-copy"><span>© 2026 Dr. G. B. Jishya. All rights reserved.</span><span>Jishya.com</span></div>
+    <div class="foot-copy"><span>© 2026 Soul Spring Digital Initiative. All rights reserved.</span><span>Jishya.com</span></div>
   </div>
 </footer>
 
@@ -1021,6 +1071,26 @@ body.loading{overflow:hidden}
     var t=document.getElementById('contact');
     setTimeout(function(){if(t)t.scrollIntoView({behavior:'smooth'});history.replaceState(null,'','#contact')},350);
   });
+})();
+</script>
+<div class="say-modal" id="sayModal" role="dialog" aria-modal="true" aria-label="Participant feedback"><div class="say-dialog" id="sayDialog"></div></div>
+<script>
+(function(){var t=document.getElementById('sayTrack');if(!t)return;
+var cards=[].slice.call(t.children);
+cards.forEach(function(c){var b=document.createElement('button');b.type='button';b.className='say-more';b.textContent='Read more';c.appendChild(b)});
+if(!window.matchMedia('(prefers-reduced-motion:reduce)').matches){
+cards.forEach(function(c){var k=c.cloneNode(true);k.setAttribute('aria-hidden','true');t.appendChild(k)});
+t.style.setProperty('--sd',(cards.length*9)+'s')}
+function fit(){[].forEach.call(t.querySelectorAll('.say-card'),function(c){var q=c.querySelector('blockquote'),b=c.querySelector('.say-more');b.hidden=!(q.scrollHeight>q.clientHeight+1)})}
+fit();window.addEventListener('resize',fit);window.addEventListener('load',fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
+var m=document.getElementById('sayModal'),d=document.getElementById('sayDialog'),last=null;
+function close(){m.classList.remove('open');document.body.classList.remove('say-open');if(last)last.focus()}
+t.addEventListener('click',function(e){var b=e.target.closest('.say-more');if(!b)return;var c=b.closest('.say-card');last=b;
+var sub=c.querySelector('.say-sub');
+d.innerHTML='<button type="button" class="say-x" aria-label="Close">&times;</button><h4>'+c.querySelector('figcaption').innerHTML+'</h4>'+(sub?'<p class="say-sub">'+sub.innerHTML+'</p>':'')+'<blockquote>'+c.querySelector('blockquote').innerHTML+'</blockquote><cite>'+c.querySelector('cite').innerHTML+'</cite>';
+m.classList.add('open');document.body.classList.add('say-open');d.querySelector('.say-x').focus()});
+m.addEventListener('click',function(e){if(e.target===m||e.target.closest('.say-x'))close()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&m.classList.contains('open'))close()});
 })();
 </script>
 </body>
