@@ -44,6 +44,9 @@ p+p{margin-top:1.1rem}
 .sub-h::before{content:'';flex:none;width:12px;height:12px;border-radius:2px;background:var(--c,var(--yellow))}
 
 /* Buttons */
+.ig-wrap{display:grid;grid-template-columns:1fr;justify-items:center;gap:1.5rem;margin-top:2rem}
+.ig-frame{width:100%;max-width:540px;background:#fff;border:3px solid #fff;border-radius:18px;overflow:hidden;box-shadow:10px 10px 0 var(--pink)}
+.ig-frame iframe{display:block;width:100%;height:560px;border:0}
 .btn{display:inline-flex;align-items:center;gap:.5rem;font-family:var(--disp);font-size:.9rem;text-transform:uppercase;letter-spacing:.02em;padding:1rem 1.7rem;background:var(--yellow);color:var(--ink);border:2px solid var(--ink);border-radius:3px;box-shadow:6px 6px 0 var(--pink);cursor:pointer;transition:transform .15s,box-shadow .15s}
 .btn:hover{transform:translate(3px,3px);box-shadow:3px 3px 0 var(--pink)}
 .btn:active{transform:translate(6px,6px);box-shadow:0 0 0 var(--pink)}
@@ -405,10 +408,13 @@ body.loading{overflow:hidden}
   .gal .gcol:nth-child(3) figure{flex:1}
   .contact-form{grid-template-columns:1fr}
   .portrait-wrap{max-width:340px}
+  .hero .rv{opacity:1;transform:none;transition:none}
   .hero-grid>div:nth-child(2){order:-1}
   .portrait-wrap{max-width:340px;margin-bottom:1.2rem}
-  .b70{right:-10px;top:16px;padding:.5rem .8rem}.b70 b{font-size:1.3rem}.b70 small{font-size:.5rem}
-  .bname{left:-10px;bottom:-14px;padding:.7rem 1rem}.bname b{font-size:1.2rem}.bname small{font-size:.55rem}
+  .b70{right:-10px;top:16px;padding:.5rem .8rem}.b70 b{font-size:1.3rem;font-weight:700}.b70 small{font-size:.6rem;color:#fff}
+  .bname{left:-10px;bottom:-14px;padding:.75rem 1.1rem;background:linear-gradient(135deg,rgba(20,12,40,.88),rgba(40,20,70,.82));border:1.5px solid var(--yellow)}
+  .bname b{font-size:1.35rem;font-weight:700;color:#fff;text-shadow:none}
+  .bname small{font-size:.68rem;font-weight:800;color:#fff;letter-spacing:.16em}
   .about-img{margin-bottom:1.2rem}
   .about-img .glassbadge{right:-10px;bottom:-14px;padding:.55rem .9rem;font-size:.85rem}
   .hero{padding-top:3rem}
@@ -549,7 +555,7 @@ body{background:
 <section id="about">
   <div class="wrap about">
     <div class="about-img rv rv-left">
-      <div class="pic"><img src="assets/jishiya-profile.jpg" alt="Dr. G. B. Jishya" width="1254" height="1254" loading="lazy"></div>
+      <div class="pic"><img src="assets/jishya_image_one.jpeg" alt="Dr. G. B. Jishya" width="1365" height="1024" loading="lazy"></div>
       <div class="glassbadge">PhD<small>Digital Marketing</small></div>
     </div>
     <div class="rv rv-right">
@@ -678,9 +684,6 @@ body{background:
       </div>
     </div>
 
-    <h3 class="sub-h rv" style="margin-top:3rem;--c:var(--mint)">Selected Institutions</h3>
-    <div class="marquee rv" aria-label="Selected institutions"><div class="marquee-track" id="instMarquee"></div></div>
-
     <div class="pgal" id="pgal" data-lb aria-label="Workshops and speaking sessions">
       <figure class="rv"><img src="assets/workshop-and-speaking-session/anna-university-guest-lecturing.webp" alt="Anna University - Guest Lecturing" width="900" height="1600" loading="lazy"><figcaption>Anna University - Guest Lecturing</figcaption></figure>
       <figure class="rv"><img src="assets/workshop-and-speaking-session/boot-camp.webp" alt="Boot Camp" width="1600" height="1200" loading="lazy"><figcaption>Boot Camp</figcaption></figure>
@@ -740,7 +743,7 @@ body{background:
   <div class="wrap">
     <div class="sec-head rv">
       <span class="tag">Portfolio</span>
-      <h2 class="sh">Selected Experience <em>and Professional Work</em></h2>
+      <h2 class="sh">Trusted <em>by Leading Organisations</em></h2>
       <p class="lead">Dr. Jishya's experience spans digital media, social media management, content strategy, audience engagement, translation, communication, training and digital analysis. She has contributed to projects and initiatives connected with organisations including:</p>
     </div>
     <div class="marquee rv" aria-label="Organisations and institutions"><div class="marquee-track" id="logoMarquee"></div></div>
@@ -782,6 +785,17 @@ body{background:
       <p class="lead">Explore practical insights from Dr. Jishya on digital marketing, consumer behaviour, social media, content creation, personal branding, communication, career development and the changing digital landscape.</p>
       <p style="margin-top:1rem">This section will feature articles, videos, resources and selected research-based explanations that help readers understand emerging trends, develop relevant skills and make informed decisions.</p>
       <div class="cta-row" style="justify-content:center"><a href="#insights" class="btn">Explore Latest Articles</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- INSTAGRAM -->
+<section id="instagram">
+  <div class="wrap" style="text-align:center">
+    <div class="rv"><span class="tag" style="--c:var(--pink)">Instagram</span><h2 class="sh">Follow along on <em>Instagram</em></h2></div>
+    <div class="ig-wrap rv">
+      <div class="ig-frame"><iframe src="https://www.instagram.com/soulspringdigital/embed" title="Instagram preview" loading="lazy" scrolling="no" allowtransparency="true"></iframe></div>
+      <a class="btn btn-blue" href="https://www.instagram.com/soulspringdigital" target="_blank" rel="noopener">View on Instagram →</a>
     </div>
   </div>
 </section>
@@ -841,7 +855,7 @@ body{background:
       <div>
         <h4>Contact</h4>
         <ul>
-          <li><a href="mailto:info@jishya.com">info@jishya.com</a></li>
+          <li><a href="mailto:gjishya@gmail.com">gjishya@gmail.com</a></li>
           <li><a href="https://wa.me/916382957337" target="_blank" rel="noopener">WhatsApp: +91 6382-957337</a></li>
         </ul>
       </div>
@@ -913,8 +927,6 @@ body{background:
     var L=[['god_tv_logo.webp','GOD TV Asia'],['Our-Dily_breed_MInistries.png','Our Daily Bread Ministries'],['GO-Momement.png','GO Movement'],['Cru_logo.webp','Campus Crusade / Cru'],['essar.jpg','Essar Logistics'],['Toastmasters_2011.webp','Toastmasters International'],['JCLOGON.webp','Jesus Calls'],['Anna-University.png','Anna University'],['madras-christian-col_146485699482_650x425_060216021344.webp','Madras Christian College'],['Karunya-University.webp','Karunya Deemed University'],['Sarah_tucker.png','Sarah Tucker College'],['Saveetha-Engineering-College.png','Saveetha Engineering College'],['st-joseph-college-of-engineering.png','St Joseph’s College of Engineering'],['jeppiaar-engineering-college.png','Jeppiaar Engineering College'],['Sairam-engineering-college.jpg','Sri Sairam Engineering College'],['Church-of-south-india_tirichi-thanjur-diocese.png','CSI Tiruchirappalli–Thanjavur Diocese'],['Nisi-dominus-frustra.jpg','Nisi Dominus Frustra']];
     var h=L.map(function(l){return '<div class="m-item"><div class="box"><img src="'+d+l[0]+'" alt="'+l[1]+'" loading="lazy"></div><span>'+l[1]+'</span></div>'}).join('');
     document.getElementById('logoMarquee').innerHTML=h+h;
-    var hi=[L[7],L[8],L[9],L[10],L[11],L[12]].map(function(l){return '<div class="m-item"><div class="box"><img src="'+d+l[0]+'" alt="'+l[1]+'" loading="lazy"></div><span>'+l[1]+'</span></div>'}).join('');
-    document.getElementById('instMarquee').innerHTML=hi+hi;
   })();
 
 
